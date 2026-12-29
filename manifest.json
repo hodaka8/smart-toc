@@ -1,7 +1,7 @@
 {
 	"id": "hodapress-smart-toc",
 	"name": "Smart TOC",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"minAppVersion": "1.8.7",
 	"description": "Shows the active note outline in the sidebar with current-section tracking, character counts, and unfinished tasks.",
 	"author": "HodaPress",

@@ -30,4 +30,19 @@ export default defineConfig(
 		},
 	},
 	...obsidianmd.configs.recommended,
+	{
+		// The fallback settings tab for Obsidian < 1.13.0 still needs these.
+		files: ['src/settings.ts'],
+		rules: {
+			'@typescript-eslint/no-deprecated': [
+				'warn',
+				{
+					allow: [
+						{ from: 'file', name: 'display' },
+						{ from: 'package', package: 'obsidian', name: 'setDynamicTooltip' },
+					],
+				},
+			],
+		},
+	},
 );

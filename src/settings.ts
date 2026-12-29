@@ -1,6 +1,17 @@
-import { App, PluginSettingTab, Setting } from 'obsidian';
+import {
+	App,
+	PluginSettingTab,
+	requireApiVersion,
+	Setting,
+	SettingDefinitionItem,
+} from 'obsidian';
 import HeadingMapPlugin from './main';
 import { t, UiLanguageSetting } from './i18n';
+import {
+	applySettingValue,
+	buildSettingDefinitions,
+	isSettingKey,
+} from './setting-definitions';
 
 export type TrackingMode = 'auto' | 'scroll' | 'cursor';
 export type CountUnit = 'characters' | 'words';
@@ -51,6 +62,39 @@ export class HeadingMapSettingTab extends PluginSettingTab {
 		this.plugin = plugin;
 	}
 
+	// Obsidian 1.13.0+: rendered from these definitions; display() is skipped.
+	getSettingDefinitions(): SettingDefinitionItem[] {
+		return buildSettingDefinitions(this.plugin.language());
+	}
+
+	getControlValue(key: string): unknown {
+		return isSettingKey(DEFAULT_SETTINGS, key)
+			? this.plugin.settings[key]
+			: undefined;
+	}
+
+	// Replaces Obsidian's default save so every change goes through the same
+	// save-then-refresh path as display() and the toolbar.
+	async setControlValue(key: string, value: unknown): Promise<void> {
+		if (
+			!applySettingValue(
+				this.plugin.settings,
+				DEFAULT_SETTINGS,
+				key,
+				value,
+			)
+		) {
+			return;
+		}
+		await this.plugin.saveSettings();
+		if (requireApiVersion('1.13.0') && key === 'uiLanguage') {
+			// Rebuilds the tab and the search index in the new language.
+			this.update();
+		}
+		this.plugin.refreshViews();
+	}
+
+	// Obsidian < 1.13.0. Keep in sync with buildSettingDefinitions().
 	display(): void {
 		const { containerEl } = this;
 		const language = this.plugin.language();

@@ -1,0 +1,91 @@
+.heading-map-view {
+	display: flex;
+	flex-direction: column;
+	gap: var(--size-4-2);
+	padding: var(--size-4-2);
+	height: 100%;
+}
+
+.heading-map-filter {
+	width: 100%;
+}
+
+.heading-map-list {
+	display: flex;
+	flex-direction: column;
+	gap: var(--size-2-1);
+	overflow: auto;
+}
+
+.heading-map-level-1 {
+	--heading-map-indent: 0px;
+}
+
+.heading-map-level-2 {
+	--heading-map-indent: var(--size-4-3);
+}
+
+.heading-map-level-3 {
+	--heading-map-indent: calc(var(--size-4-3) * 2);
+}
+
+.heading-map-level-4 {
+	--heading-map-indent: calc(var(--size-4-3) * 3);
+}
+
+.heading-map-level-5 {
+	--heading-map-indent: calc(var(--size-4-3) * 4);
+}
+
+.heading-map-level-6 {
+	--heading-map-indent: calc(var(--size-4-3) * 5);
+}
+
+.heading-map-button {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--size-4-2);
+	width: 100%;
+	padding: var(--size-2-2) var(--size-4-2);
+	padding-left: calc(var(--size-4-2) + var(--heading-map-indent, 0px));
+	border: none;
+	border-radius: var(--radius-s);
+	background: transparent;
+	color: var(--text-muted);
+	text-align: left;
+	cursor: pointer;
+	box-shadow: none;
+}
+
+.heading-map-button:hover {
+	background: var(--background-modifier-hover);
+	color: var(--text-normal);
+}
+
+.heading-map-item.is-active .heading-map-button {
+	background: var(--background-modifier-hover);
+	color: var(--text-normal);
+	font-weight: var(--font-semibold);
+}
+
+.heading-map-title {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.heading-map-meta {
+	display: flex;
+	flex-shrink: 0;
+	gap: var(--size-4-2);
+	color: var(--text-faint);
+	font-size: var(--font-ui-smaller);
+}
+
+.heading-map-empty {
+	color: var(--text-muted);
+	padding: var(--size-4-2);
+}

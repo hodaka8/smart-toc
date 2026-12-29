@@ -8,22 +8,38 @@ export type CountUnit = 'characters' | 'words';
 export interface HeadingMapSettings {
 	maxDepth: number;
 	trackingMode: TrackingMode;
+	showActiveHighlight: boolean;
 	showCharCount: boolean;
 	countUnit: CountUnit;
 	includeMarkdownInCharCount: boolean;
 	includeHeadingInCharCount: boolean;
 	showUnfinishedTasks: boolean;
+	showCharCountUnits: boolean;
+	showOutlineStats: boolean;
+	showStatsFooter: boolean;
+	compactMode: boolean;
+	showIndentGuides: boolean;
+	showToolbar: boolean;
+	showHeadingTooltips: boolean;
 	uiLanguage: UiLanguageSetting;
 }
 
 export const DEFAULT_SETTINGS: HeadingMapSettings = {
 	maxDepth: 6,
 	trackingMode: 'auto',
+	showActiveHighlight: true,
 	showCharCount: true,
 	countUnit: 'characters',
 	includeMarkdownInCharCount: false,
 	includeHeadingInCharCount: false,
 	showUnfinishedTasks: true,
+	showCharCountUnits: true,
+	showOutlineStats: true,
+	showStatsFooter: true,
+	compactMode: false,
+	showIndentGuides: true,
+	showToolbar: true,
+	showHeadingTooltips: true,
 	uiLanguage: 'auto',
 };
 
@@ -42,6 +58,10 @@ export class HeadingMapSettingTab extends PluginSettingTab {
 		containerEl.empty();
 
 		new Setting(containerEl)
+			.setName(t(language, 'settings.group.general'))
+			.setHeading();
+
+		new Setting(containerEl)
 			.setName(t(language, 'settings.depth.name'))
 			.setDesc(t(language, 'settings.depth.desc'))
 			.addSlider((slider) =>
@@ -55,6 +75,51 @@ export class HeadingMapSettingTab extends PluginSettingTab {
 						this.plugin.refreshViews();
 					}),
 			);
+
+		new Setting(containerEl)
+			.setName(t(language, 'settings.group.appearance'))
+			.setHeading();
+
+		this.addToggle(
+			containerEl,
+			t(language, 'settings.compact.name'),
+			t(language, 'settings.compact.desc'),
+			() => this.plugin.settings.compactMode,
+			(value) => {
+				this.plugin.settings.compactMode = value;
+			},
+		);
+		this.addToggle(
+			containerEl,
+			t(language, 'settings.guides.name'),
+			t(language, 'settings.guides.desc'),
+			() => this.plugin.settings.showIndentGuides,
+			(value) => {
+				this.plugin.settings.showIndentGuides = value;
+			},
+		);
+		this.addToggle(
+			containerEl,
+			t(language, 'settings.toolbar.name'),
+			t(language, 'settings.toolbar.desc'),
+			() => this.plugin.settings.showToolbar,
+			(value) => {
+				this.plugin.settings.showToolbar = value;
+			},
+		);
+		this.addToggle(
+			containerEl,
+			t(language, 'settings.tooltips.name'),
+			t(language, 'settings.tooltips.desc'),
+			() => this.plugin.settings.showHeadingTooltips,
+			(value) => {
+				this.plugin.settings.showHeadingTooltips = value;
+			},
+		);
+
+		new Setting(containerEl)
+			.setName(t(language, 'settings.group.navigation'))
+			.setHeading();
 
 		new Setting(containerEl)
 			.setName(t(language, 'settings.tracking.name'))
@@ -72,18 +137,47 @@ export class HeadingMapSettingTab extends PluginSettingTab {
 					}),
 			);
 
+		this.addToggle(
+			containerEl,
+			t(language, 'settings.highlight.name'),
+			t(language, 'settings.highlight.desc'),
+			() => this.plugin.settings.showActiveHighlight,
+			(value) => {
+				this.plugin.settings.showActiveHighlight = value;
+			},
+		);
+
 		new Setting(containerEl)
-			.setName(t(language, 'settings.chars.name'))
-			.setDesc(t(language, 'settings.chars.desc'))
-			.addToggle((toggle) =>
-				toggle
-					.setValue(this.plugin.settings.showCharCount)
-					.onChange(async (value) => {
-						this.plugin.settings.showCharCount = value;
-						await this.plugin.saveSettings();
-						this.plugin.refreshViews();
-					}),
-			);
+			.setName(t(language, 'settings.group.statistics'))
+			.setHeading();
+
+		this.addToggle(
+			containerEl,
+			t(language, 'settings.outlineStats.name'),
+			t(language, 'settings.outlineStats.desc'),
+			() => this.plugin.settings.showOutlineStats,
+			(value) => {
+				this.plugin.settings.showOutlineStats = value;
+			},
+		);
+		this.addToggle(
+			containerEl,
+			t(language, 'settings.chars.name'),
+			t(language, 'settings.chars.desc'),
+			() => this.plugin.settings.showCharCount,
+			(value) => {
+				this.plugin.settings.showCharCount = value;
+			},
+		);
+		this.addToggle(
+			containerEl,
+			t(language, 'settings.units.name'),
+			t(language, 'settings.units.desc'),
+			() => this.plugin.settings.showCharCountUnits,
+			(value) => {
+				this.plugin.settings.showCharCountUnits = value;
+			},
+		);
 
 		new Setting(containerEl)
 			.setName(t(language, 'settings.unit.name'))
@@ -100,44 +194,46 @@ export class HeadingMapSettingTab extends PluginSettingTab {
 					}),
 			);
 
-		new Setting(containerEl)
-			.setName(t(language, 'settings.markdown.name'))
-			.setDesc(t(language, 'settings.markdown.desc'))
-			.addToggle((toggle) =>
-				toggle
-					.setValue(this.plugin.settings.includeMarkdownInCharCount)
-					.onChange(async (value) => {
-						this.plugin.settings.includeMarkdownInCharCount = value;
-						await this.plugin.saveSettings();
-						this.plugin.refreshViews();
-					}),
-			);
+		this.addToggle(
+			containerEl,
+			t(language, 'settings.markdown.name'),
+			t(language, 'settings.markdown.desc'),
+			() => this.plugin.settings.includeMarkdownInCharCount,
+			(value) => {
+				this.plugin.settings.includeMarkdownInCharCount = value;
+			},
+		);
+		this.addToggle(
+			containerEl,
+			t(language, 'settings.headingCount.name'),
+			t(language, 'settings.headingCount.desc'),
+			() => this.plugin.settings.includeHeadingInCharCount,
+			(value) => {
+				this.plugin.settings.includeHeadingInCharCount = value;
+			},
+		);
+		this.addToggle(
+			containerEl,
+			t(language, 'settings.tasks.name'),
+			t(language, 'settings.tasks.desc'),
+			() => this.plugin.settings.showUnfinishedTasks,
+			(value) => {
+				this.plugin.settings.showUnfinishedTasks = value;
+			},
+		);
+		this.addToggle(
+			containerEl,
+			t(language, 'settings.footer.name'),
+			t(language, 'settings.footer.desc'),
+			() => this.plugin.settings.showStatsFooter,
+			(value) => {
+				this.plugin.settings.showStatsFooter = value;
+			},
+		);
 
 		new Setting(containerEl)
-			.setName(t(language, 'settings.headingCount.name'))
-			.setDesc(t(language, 'settings.headingCount.desc'))
-			.addToggle((toggle) =>
-				toggle
-					.setValue(this.plugin.settings.includeHeadingInCharCount)
-					.onChange(async (value) => {
-						this.plugin.settings.includeHeadingInCharCount = value;
-						await this.plugin.saveSettings();
-						this.plugin.refreshViews();
-					}),
-			);
-
-		new Setting(containerEl)
-			.setName(t(language, 'settings.tasks.name'))
-			.setDesc(t(language, 'settings.tasks.desc'))
-			.addToggle((toggle) =>
-				toggle
-					.setValue(this.plugin.settings.showUnfinishedTasks)
-					.onChange(async (value) => {
-						this.plugin.settings.showUnfinishedTasks = value;
-						await this.plugin.saveSettings();
-						this.plugin.refreshViews();
-					}),
-			);
+			.setName(t(language, 'settings.group.language'))
+			.setHeading();
 
 		new Setting(containerEl)
 			.setName(t(language, 'settings.language.name'))
@@ -154,6 +250,25 @@ export class HeadingMapSettingTab extends PluginSettingTab {
 						this.display();
 						this.plugin.refreshViews();
 					}),
+			);
+	}
+
+	private addToggle(
+		containerEl: HTMLElement,
+		name: string,
+		desc: string,
+		getValue: () => boolean,
+		setValue: (value: boolean) => void,
+	): void {
+		new Setting(containerEl)
+			.setName(name)
+			.setDesc(desc)
+			.addToggle((toggle) =>
+				toggle.setValue(getValue()).onChange(async (value) => {
+					setValue(value);
+					await this.plugin.saveSettings();
+					this.plugin.refreshViews();
+				}),
 			);
 	}
 }

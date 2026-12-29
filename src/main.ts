@@ -1,4 +1,5 @@
 import { MarkdownView, Plugin, WorkspaceLeaf } from 'obsidian';
+import { CollapseState } from './collapse-state';
 import { resolveLanguage, t } from './i18n';
 import {
 	DEFAULT_SETTINGS,
@@ -10,8 +11,11 @@ import { HeadingMapView, VIEW_TYPE_HEADING_MAP } from './view';
 
 export default class HeadingMapPlugin extends Plugin {
 	settings!: HeadingMapSettings;
+	collapseState = new CollapseState();
 	private lastMarkdownPath: string | null = null;
 	private refreshTimer: number | null = null;
+	private composing = false;
+	private refreshAfterComposition = false;
 
 	async onload(): Promise<void> {
 		await this.loadSettings();
@@ -63,6 +67,12 @@ export default class HeadingMapPlugin extends Plugin {
 				}
 			}),
 		);
+		this.registerDomEvent(document, 'compositionstart', () => {
+			this.composing = true;
+		});
+		this.registerDomEvent(document, 'compositionend', () => {
+			this.finishComposition();
+		});
 	}
 
 	onunload(): void {
@@ -74,6 +84,14 @@ export default class HeadingMapPlugin extends Plugin {
 
 	language() {
 		return resolveLanguage(this.settings.uiLanguage);
+	}
+
+	private finishComposition(): void {
+		this.composing = false;
+		if (this.refreshAfterComposition) {
+			this.refreshAfterComposition = false;
+			this.refreshViews();
+		}
 	}
 
 	async activateView(): Promise<void> {
@@ -122,6 +140,11 @@ export default class HeadingMapPlugin extends Plugin {
 	}
 
 	refreshViews(): void {
+		if (this.composing) {
+			this.refreshAfterComposition = true;
+			return;
+		}
+
 		if (this.refreshTimer !== null) {
 			window.clearTimeout(this.refreshTimer);
 		}

@@ -5,9 +5,17 @@ Shows the active note outline in the Obsidian sidebar. Click a heading to jump t
 ## Features
 
 - Left sidebar outline for the active Markdown note
+- Flat outline rows with nested indentation, optional indentation guides, and collapse controls
+- Filter headings by name; matching headings stay visible with their parent headings
 - Click a heading to jump to that section in editing or reading view
-- Current section highlight: scroll position while reading, cursor position while writing
-- Character counts that work for Japanese notes, plus unfinished task counts
+- Current section highlight: scroll position while reading, cursor position while writing (can be turned off)
+- Tracking mode: automatic, always follow scroll, or always follow the cursor
+- Limit the outline to a chosen heading depth from H1 to H6
+- Character or word counts that work for Japanese notes, plus unfinished task counts
+- Compact toolbar for toggling current-heading highlight, expanding or collapsing the outline, changing heading depth, toggling statistics, and opening display options
+- Statistics footer with whole-note character, heading, and unfinished task totals
+- Compact mode for denser outlines
+- Optional character-count units beside each heading
 - Interface language follows Obsidian, with Japanese and English
 
 ## How to use
@@ -16,8 +24,10 @@ Shows the active note outline in the Obsidian sidebar. Click a heading to jump t
 2. Open a Markdown note.
 3. Click the list icon in the left ribbon, or run **Smart TOC: Open Smart TOC** from the command palette.
 4. Click a heading in the sidebar to jump to it.
+5. Type in **Filter headings** to narrow the outline, or run **Smart TOC: Focus Smart TOC filter**.
+6. Use the toolbar to turn current-heading highlight on or off, expand or collapse sections, change heading depth, toggle statistics, or open view options.
 
-Configure heading depth, tracking mode, counts, and interface language under **Settings → Smart TOC**.
+Configure heading depth, appearance, tracking mode, current-heading highlight, counts, count units, statistics, and interface language under **Settings → Smart TOC**.
 
 ## Hotkeys
 
@@ -60,6 +70,7 @@ This produces `main.js` at the project root, alongside `manifest.json`.
 ```bash
 npm install
 npm run dev
+npm test
 npm run lint
 ```
 

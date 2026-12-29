@@ -1,6 +1,6 @@
-import { HeadingCache, ListItemCache } from 'obsidian';
-import { OutlineHeading } from './headings';
-import { CountUnit } from './settings';
+import type { HeadingCache, ListItemCache } from 'obsidian';
+import type { OutlineHeading } from './headings';
+import type { CountUnit } from './settings';
 
 export interface CountOptions {
 	countUnit: CountUnit;
@@ -10,6 +10,12 @@ export interface CountOptions {
 
 export interface SectionStats {
 	charCount: number;
+	unfinishedTasks: number;
+}
+
+export interface NoteStats {
+	charCount: number;
+	headingCount: number;
 	unfinishedTasks: number;
 }
 
@@ -47,6 +53,45 @@ export function countSectionStats(
 	}
 
 	return stats;
+}
+
+export function countNoteStats(
+	content: string,
+	allHeadings: HeadingCache[],
+	listItems: ListItemCache[] | undefined,
+	options: CountOptions,
+): NoteStats {
+	const lines = content.split(/\r?\n/);
+	const lastLine = Math.max(lines.length - 1, 0);
+	const noteText = options.includeHeadingInCharCount
+		? content
+		: omitHeadingLines(lines, allHeadings).join('\n');
+
+	return {
+		charCount: countSection(noteText, options),
+		headingCount: allHeadings.length,
+		unfinishedTasks: countUnfinishedTasks(listItems, 0, lastLine),
+	};
+}
+
+function omitHeadingLines(
+	lines: string[],
+	allHeadings: HeadingCache[],
+): string[] {
+	const skip = new Set<number>();
+
+	for (const heading of allHeadings) {
+		const start = heading.position.start.line;
+		const end = heading.position.end.line;
+		for (let line = start; line <= end; line++) {
+			skip.add(line);
+		}
+		if (end <= start && isSetextUnderline(lines[start + 1])) {
+			skip.add(start + 1);
+		}
+	}
+
+	return lines.filter((_, index) => !skip.has(index));
 }
 
 function sectionStartLine(

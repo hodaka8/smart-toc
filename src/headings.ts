@@ -1,4 +1,4 @@
-import { App, HeadingCache, TFile } from 'obsidian';
+import type { App, HeadingCache, TFile } from 'obsidian';
 
 export interface OutlineHeading {
 	heading: string;

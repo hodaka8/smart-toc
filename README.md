@@ -1,5 +1,7 @@
 # Smart TOC
 
+**English** | [日本語](README.ja.md)
+
 Shows the active note outline in the Obsidian sidebar. Click a heading to jump to it, follow the current section while you read or write, and see character counts plus unfinished tasks for each section.
 
 ## Features
@@ -16,7 +18,7 @@ Shows the active note outline in the Obsidian sidebar. Click a heading to jump t
 - Statistics footer with whole-note character, heading, and unfinished task totals
 - Compact mode for denser outlines
 - Optional character-count units beside each heading
-- Interface language follows Obsidian, with Japanese and English
+- Interface language follows Obsidian, with Japanese and English (※管理画面は日本語にも対応しています。)
 
 ## How to use
 
@@ -77,3 +79,7 @@ npm run lint
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
+
+## Links
+- [Website](https://waction.org/)
+- [YouTube - HodaPress](https://www.youtube.com/@HodaPress/)
